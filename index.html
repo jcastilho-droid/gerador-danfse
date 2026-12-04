@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="t-danfse">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -90,6 +90,11 @@ footer{color:var(--mut);font-size:13px}
 footer a{color:var(--blue)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+.topnav{border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.topnav .wrap{display:flex;align-items:center;gap:6px 20px;flex-wrap:wrap;min-height:56px}
+.topnav .brand{font:700 17px 'Public Sans',system-ui,sans-serif;color:var(--fg,var(--ink));text-decoration:none;margin-right:auto}
+.topnav a.l{color:var(--mut);text-decoration:none;font-size:14px;font-weight:500;padding:8px 0}
+.topnav a.l:hover,.topnav a.l.on{color:var(--blue)}
 .hdr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:16px 32px;align-items:start}
 @media(max-width:900px){.hdr{grid-template-columns:minmax(0,1fr)}}
 .topmsg{margin-top:6px;background:light-dark(#fde6e3,#3a1714);color:light-dark(#8f1d14,#ffb4aa);border:1px solid light-dark(#f5b5ac,#6b2a22);border-radius:12px;padding:12px 16px;font-size:14px;line-height:1.45}
@@ -101,12 +106,23 @@ footer a{color:var(--blue)}
 .empty>div>svg{margin:0!important}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="stylesheet" href="visual.css">
+<script src="visual.js"></script>
 </head>
 <body>
-<header class="band"><div class="wrap hdr"><div>
-  <h1>Gerador de DANFSe</h1>
-  <p class="lede">Arraste os XMLs das NFS-e e receba o DANFSe em PDF no padrão nacional (NT 008), um por nota ou todos num .zip.</p>
+<nav class="topnav"><div class="wrap">
+  <a class="brand" href="https://jcastilho-droid.github.io/ferramentas-fiscais/">Ferramentas Fiscais</a>
+  <a class="l" href="https://jcastilho-droid.github.io/ferramentas-fiscais/calculadora/">Calculadora CBS/IBS</a>
+  <a class="l" href="https://jcastilho-droid.github.io/ferramentas-fiscais/consultas/">Consultas CBS/IBS</a>
+  <a class="l on" href="./">Gerador de DANFSe</a>
+  <a class="l" href="https://jcastilho-droid.github.io/ferramentas-fiscais/xml-fiscal/">XML Fiscal</a>
+  <a class="l" href="https://jcastilho-droid.github.io/ferramentas-fiscais/cnpj/">Busca CNPJ</a>
+  <a class="l" href="https://jcastilho-droid.github.io/ferramentas-fiscais/pdf/">Tudo em PDF</a>
+</div></nav>
+<header class="band phead"><div class="wrap hdr"><div>
+  <div class="ph"><span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><div><div class="eyebrow">NFS-e nacional · padrão NT 008</div><h1>Gerador de DANFSe</h1><p class="lede">Arraste os XMLs das NFS-e e receba o DANFSe em PDF no padrão nacional (NT 008), um por nota ou todos num .zip.</p></div></div>
   <div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Os XMLs são processados no seu navegador e não são enviados para nenhum servidor.</div>
+  <ol class="how3" aria-label="Como funciona"><li><span class="n">1</span><div><b>Arraste os XMLs das notas</b><small>junto com os XMLs de evento, se houver</small></div></li><li><span class="n">2</span><div><b>A situação vem dos eventos</b><small>cancelada ou substituída, sem escolha manual</small></div></li><li><span class="n">3</span><div><b>Baixe os PDFs</b><small>um por nota ou todos num .zip</small></div></li></ol>
 </div>
   <div class="topmsg" id="topmsg" role="alert" hidden></div>
 </div></header>
